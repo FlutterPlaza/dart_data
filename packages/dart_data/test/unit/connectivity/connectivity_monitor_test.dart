@@ -98,7 +98,7 @@ void main() {
       monitor.dispose();
 
       // After dispose, the stream should be done.
-      expect(monitor.onStateChange.listen((_) {}).asFuture(), completes);
+      expect(monitor.onStateChange.listen((_) {}).asFuture<void>(), completes);
     });
 
     test('can be created with initial offline state', () {

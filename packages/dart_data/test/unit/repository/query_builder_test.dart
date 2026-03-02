@@ -1,5 +1,5 @@
-import 'package:test/test.dart';
 import 'package:dart_data/src/repository/query.dart';
+import 'package:test/test.dart';
 
 void main() {
   group('QueryBuilder', () {

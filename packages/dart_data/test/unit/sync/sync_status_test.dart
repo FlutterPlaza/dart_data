@@ -113,7 +113,7 @@ void main() {
     test('dispose closes stream', () async {
       notifier.dispose();
 
-      expect(notifier.stream.listen((_) {}).asFuture(), completes);
+      expect(notifier.stream.listen((_) {}).asFuture<void>(), completes);
     });
   });
 }

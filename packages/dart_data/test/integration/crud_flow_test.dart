@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:test/test.dart';
 import 'package:dart_data/dart_data.dart';
+import 'package:test/test.dart';
 
 import '../fixtures/models/todo.dart';
 import '../fixtures/models/user.dart';
@@ -283,7 +283,7 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 50));
 
       // Wait for emissions or timeout
-      await completer.future.timeout(Duration(seconds: 2), onTimeout: () {});
+      await completer.future.timeout(const Duration(seconds: 2), onTimeout: () {});
 
       await sub.cancel();
 
@@ -324,7 +324,7 @@ void main() {
       await repo.save(Todo(id: '3', title: 'Also done', completed: true));
       await Future<void>.delayed(const Duration(milliseconds: 50));
 
-      await completer.future.timeout(Duration(seconds: 2), onTimeout: () {});
+      await completer.future.timeout(const Duration(seconds: 2), onTimeout: () {});
 
       await sub.cancel();
 

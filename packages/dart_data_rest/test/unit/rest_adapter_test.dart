@@ -289,7 +289,7 @@ void main() {
         final adapter = RestAdapter(
           client: MockClient((request) async {
             capturedUri = request.url;
-            return http.Response(jsonEncode({'data': []}), 200);
+            return http.Response(jsonEncode({'data': <dynamic>[]}), 200);
           }),
         );
         await adapter.initialize(_defaultConfig());
@@ -498,7 +498,7 @@ void main() {
         final adapter = RestAdapter(
           client: MockClient((request) async {
             capturedUri = request.url;
-            return http.Response(jsonEncode({'data': []}), 200);
+            return http.Response(jsonEncode({'data': <dynamic>[]}), 200);
           }),
         );
         await adapter.initialize(

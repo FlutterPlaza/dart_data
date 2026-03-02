@@ -18,7 +18,7 @@ void main() {
     });
 
     test('creates with specific wall time and counter', () {
-      final hlc = HybridLogicalClock(
+      const hlc = HybridLogicalClock(
         wallTime: 1000,
         logicalCounter: 5,
         nodeId: 'node-A',
@@ -40,12 +40,12 @@ void main() {
     test('generates unique node ID per device', () {
       // Demonstrates that distinct node IDs produce distinct clocks even at
       // the same wall time and counter.
-      final a = HybridLogicalClock(
+      const a = HybridLogicalClock(
         wallTime: 100,
         logicalCounter: 0,
         nodeId: 'device-1',
       );
-      final b = HybridLogicalClock(
+      const b = HybridLogicalClock(
         wallTime: 100,
         logicalCounter: 0,
         nodeId: 'device-2',
@@ -62,7 +62,7 @@ void main() {
   group('HLC Increment', () {
     test('increments counter when wall time has not changed', () {
       final fixedTime = DateTime.fromMillisecondsSinceEpoch(5000);
-      final hlc = HybridLogicalClock(
+      const hlc = HybridLogicalClock(
         wallTime: 5000,
         logicalCounter: 0,
         nodeId: 'n1',
@@ -76,7 +76,7 @@ void main() {
     });
 
     test('resets counter when wall time advances', () {
-      final hlc = HybridLogicalClock(
+      const hlc = HybridLogicalClock(
         wallTime: 5000,
         logicalCounter: 42,
         nodeId: 'n1',
@@ -91,7 +91,7 @@ void main() {
     });
 
     test('advances wall time if system clock is behind', () {
-      final hlc = HybridLogicalClock(
+      const hlc = HybridLogicalClock(
         wallTime: 10000,
         logicalCounter: 3,
         nodeId: 'n1',
@@ -109,7 +109,7 @@ void main() {
 
     test('is monotonically increasing across rapid calls', () {
       final fixedTime = DateTime.fromMillisecondsSinceEpoch(1000);
-      var hlc = HybridLogicalClock(
+      var hlc = const HybridLogicalClock(
         wallTime: 1000,
         logicalCounter: 0,
         nodeId: 'n1',
@@ -129,7 +129,7 @@ void main() {
     });
 
     test('preserves nodeId across increments', () {
-      final hlc = HybridLogicalClock(
+      const hlc = HybridLogicalClock(
         wallTime: 1000,
         logicalCounter: 0,
         nodeId: 'my-device',
@@ -147,12 +147,12 @@ void main() {
   // -------------------------------------------------------------------------
   group('HLC Merge', () {
     test('takes max of wall times from local and remote', () {
-      final local = HybridLogicalClock(
+      const local = HybridLogicalClock(
         wallTime: 5000,
         logicalCounter: 0,
         nodeId: 'local',
       );
-      final remote = HybridLogicalClock(
+      const remote = HybridLogicalClock(
         wallTime: 7000,
         logicalCounter: 0,
         nodeId: 'remote',
@@ -165,12 +165,12 @@ void main() {
     });
 
     test('increments counter when all wall times are equal', () {
-      final local = HybridLogicalClock(
+      const local = HybridLogicalClock(
         wallTime: 5000,
         logicalCounter: 3,
         nodeId: 'local',
       );
-      final remote = HybridLogicalClock(
+      const remote = HybridLogicalClock(
         wallTime: 5000,
         logicalCounter: 7,
         nodeId: 'remote',
@@ -185,12 +185,12 @@ void main() {
     });
 
     test('increments counter when local and remote equal but ahead of now', () {
-      final local = HybridLogicalClock(
+      const local = HybridLogicalClock(
         wallTime: 5000,
         logicalCounter: 2,
         nodeId: 'local',
       );
-      final remote = HybridLogicalClock(
+      const remote = HybridLogicalClock(
         wallTime: 5000,
         logicalCounter: 4,
         nodeId: 'remote',
@@ -205,12 +205,12 @@ void main() {
     });
 
     test('uses local counter + 1 when local wall time is sole max', () {
-      final local = HybridLogicalClock(
+      const local = HybridLogicalClock(
         wallTime: 8000,
         logicalCounter: 5,
         nodeId: 'local',
       );
-      final remote = HybridLogicalClock(
+      const remote = HybridLogicalClock(
         wallTime: 6000,
         logicalCounter: 10,
         nodeId: 'remote',
@@ -224,12 +224,12 @@ void main() {
     });
 
     test('uses remote counter + 1 when remote wall time is sole max', () {
-      final local = HybridLogicalClock(
+      const local = HybridLogicalClock(
         wallTime: 3000,
         logicalCounter: 5,
         nodeId: 'local',
       );
-      final remote = HybridLogicalClock(
+      const remote = HybridLogicalClock(
         wallTime: 9000,
         logicalCounter: 2,
         nodeId: 'remote',
@@ -243,12 +243,12 @@ void main() {
     });
 
     test('resets counter when physical now is strictly greatest', () {
-      final local = HybridLogicalClock(
+      const local = HybridLogicalClock(
         wallTime: 3000,
         logicalCounter: 5,
         nodeId: 'local',
       );
-      final remote = HybridLogicalClock(
+      const remote = HybridLogicalClock(
         wallTime: 4000,
         logicalCounter: 10,
         nodeId: 'remote',
@@ -262,12 +262,12 @@ void main() {
     });
 
     test('handles clock skew (remote far ahead)', () {
-      final local = HybridLogicalClock(
+      const local = HybridLogicalClock(
         wallTime: 1000,
         logicalCounter: 0,
         nodeId: 'local',
       );
-      final remote = HybridLogicalClock(
+      const remote = HybridLogicalClock(
         wallTime: 999999,
         logicalCounter: 50,
         nodeId: 'remote',
@@ -283,12 +283,12 @@ void main() {
     });
 
     test('handles clock skew (remote far behind)', () {
-      final local = HybridLogicalClock(
+      const local = HybridLogicalClock(
         wallTime: 50000,
         logicalCounter: 3,
         nodeId: 'local',
       );
-      final remote = HybridLogicalClock(
+      const remote = HybridLogicalClock(
         wallTime: 100,
         logicalCounter: 99,
         nodeId: 'remote',
@@ -319,14 +319,14 @@ void main() {
     test('preserves causality: if A happens before B then HLC(A) < HLC(B)', () {
       // Simulate: event A happens, is sent to another node, which then produces
       // event B via merge. B must be > A.
-      final a = HybridLogicalClock(
+      const a = HybridLogicalClock(
         wallTime: 5000,
         logicalCounter: 3,
         nodeId: 'node-A',
       );
 
       // Node B receives A and merges.
-      final localB = HybridLogicalClock(
+      const localB = HybridLogicalClock(
         wallTime: 4500,
         logicalCounter: 0,
         nodeId: 'node-B',
@@ -340,12 +340,12 @@ void main() {
     });
 
     test('preserves local nodeId after merge', () {
-      final local = HybridLogicalClock(
+      const local = HybridLogicalClock(
         wallTime: 1000,
         logicalCounter: 0,
         nodeId: 'keep-me',
       );
-      final remote = HybridLogicalClock(
+      const remote = HybridLogicalClock(
         wallTime: 2000,
         logicalCounter: 0,
         nodeId: 'discard-me',
@@ -365,12 +365,12 @@ void main() {
   // -------------------------------------------------------------------------
   group('HLC Comparison', () {
     test('earlier wall time < later wall time', () {
-      final earlier = HybridLogicalClock(
+      const earlier = HybridLogicalClock(
         wallTime: 1000,
         logicalCounter: 99,
         nodeId: 'a',
       );
-      final later = HybridLogicalClock(
+      const later = HybridLogicalClock(
         wallTime: 2000,
         logicalCounter: 0,
         nodeId: 'a',
@@ -382,12 +382,12 @@ void main() {
     });
 
     test('same wall time, lower counter < higher counter', () {
-      final low = HybridLogicalClock(
+      const low = HybridLogicalClock(
         wallTime: 1000,
         logicalCounter: 1,
         nodeId: 'a',
       );
-      final high = HybridLogicalClock(
+      const high = HybridLogicalClock(
         wallTime: 1000,
         logicalCounter: 5,
         nodeId: 'a',
@@ -398,12 +398,12 @@ void main() {
     });
 
     test('same wall time and counter, compares node ID deterministically', () {
-      final a = HybridLogicalClock(
+      const a = HybridLogicalClock(
         wallTime: 1000,
         logicalCounter: 0,
         nodeId: 'alpha',
       );
-      final b = HybridLogicalClock(
+      const b = HybridLogicalClock(
         wallTime: 1000,
         logicalCounter: 0,
         nodeId: 'beta',
@@ -417,12 +417,12 @@ void main() {
     });
 
     test('equal HLCs return 0', () {
-      final a = HybridLogicalClock(
+      const a = HybridLogicalClock(
         wallTime: 1000,
         logicalCounter: 5,
         nodeId: 'same',
       );
-      final b = HybridLogicalClock(
+      const b = HybridLogicalClock(
         wallTime: 1000,
         logicalCounter: 5,
         nodeId: 'same',
@@ -435,12 +435,12 @@ void main() {
     });
 
     test('>= and <= work correctly for non-equal clocks', () {
-      final low = HybridLogicalClock(
+      const low = HybridLogicalClock(
         wallTime: 1000,
         logicalCounter: 0,
         nodeId: 'a',
       );
-      final high = HybridLogicalClock(
+      const high = HybridLogicalClock(
         wallTime: 2000,
         logicalCounter: 0,
         nodeId: 'a',
@@ -458,7 +458,7 @@ void main() {
   // -------------------------------------------------------------------------
   group('HLC Serialization', () {
     test('serializes to string correctly', () {
-      final hlc = HybridLogicalClock(
+      const hlc = HybridLogicalClock(
         wallTime: 1609459200000,
         logicalCounter: 42,
         nodeId: 'device-abc',
@@ -476,7 +476,7 @@ void main() {
     });
 
     test('roundtrip preserves all fields', () {
-      final original = HybridLogicalClock(
+      const original = HybridLogicalClock(
         wallTime: 9876543210,
         logicalCounter: 999,
         nodeId: 'node-xyz-123',
@@ -491,7 +491,7 @@ void main() {
     });
 
     test('handles edge case: epoch 0', () {
-      final hlc = HybridLogicalClock(
+      const hlc = HybridLogicalClock(
         wallTime: 0,
         logicalCounter: 0,
         nodeId: 'zero-node',
@@ -505,7 +505,7 @@ void main() {
     });
 
     test('handles edge case: large counter value', () {
-      final hlc = HybridLogicalClock(
+      const hlc = HybridLogicalClock(
         wallTime: 1000,
         logicalCounter: 9007199254740991, // JS max safe integer
         nodeId: 'big-counter',
@@ -516,7 +516,7 @@ void main() {
     });
 
     test('handles node ID containing colons', () {
-      final hlc = HybridLogicalClock(
+      const hlc = HybridLogicalClock(
         wallTime: 5000,
         logicalCounter: 1,
         nodeId: 'urn:uuid:123-456',
@@ -550,7 +550,7 @@ void main() {
   // -------------------------------------------------------------------------
   group('HLC JSON', () {
     test('toJson produces correct map', () {
-      final hlc = HybridLogicalClock(
+      const hlc = HybridLogicalClock(
         wallTime: 1000,
         logicalCounter: 5,
         nodeId: 'json-node',
@@ -579,7 +579,7 @@ void main() {
     });
 
     test('JSON roundtrip preserves all fields', () {
-      final original = HybridLogicalClock(
+      const original = HybridLogicalClock(
         wallTime: 1609459200000,
         logicalCounter: 77,
         nodeId: 'roundtrip-node',
@@ -596,12 +596,12 @@ void main() {
   // -------------------------------------------------------------------------
   group('HLC Equality & hashCode', () {
     test('equal instances have same hashCode', () {
-      final a = HybridLogicalClock(
+      const a = HybridLogicalClock(
         wallTime: 1000,
         logicalCounter: 5,
         nodeId: 'node',
       );
-      final b = HybridLogicalClock(
+      const b = HybridLogicalClock(
         wallTime: 1000,
         logicalCounter: 5,
         nodeId: 'node',
@@ -612,12 +612,12 @@ void main() {
     });
 
     test('different instances are not equal', () {
-      final a = HybridLogicalClock(
+      const a = HybridLogicalClock(
         wallTime: 1000,
         logicalCounter: 5,
         nodeId: 'node',
       );
-      final b = HybridLogicalClock(
+      const b = HybridLogicalClock(
         wallTime: 1001,
         logicalCounter: 5,
         nodeId: 'node',
@@ -627,7 +627,7 @@ void main() {
     });
 
     test('is not equal to non-HLC objects', () {
-      final hlc = HybridLogicalClock(
+      const hlc = HybridLogicalClock(
         wallTime: 1000,
         logicalCounter: 0,
         nodeId: 'node',
@@ -638,7 +638,7 @@ void main() {
     });
 
     test('identical instances are equal', () {
-      final hlc = HybridLogicalClock(
+      const hlc = HybridLogicalClock(
         wallTime: 1000,
         logicalCounter: 0,
         nodeId: 'node',
@@ -653,7 +653,7 @@ void main() {
   // -------------------------------------------------------------------------
   group('HLC toString', () {
     test('produces readable string', () {
-      final hlc = HybridLogicalClock(
+      const hlc = HybridLogicalClock(
         wallTime: 1000,
         logicalCounter: 5,
         nodeId: 'dev-1',
@@ -678,12 +678,12 @@ void main() {
         // Node A sends a message to Node B, then B sends back to A.
         // All resulting clocks should be consistently ordered.
 
-        var nodeA = HybridLogicalClock(
+        var nodeA = const HybridLogicalClock(
           wallTime: 1000,
           logicalCounter: 0,
           nodeId: 'A',
         );
-        var nodeB = HybridLogicalClock(
+        var nodeB = const HybridLogicalClock(
           wallTime: 1000,
           logicalCounter: 0,
           nodeId: 'B',
@@ -719,11 +719,11 @@ void main() {
 
     test('sorting a list of HLCs produces causal order', () {
       final clocks = [
-        HybridLogicalClock(wallTime: 3000, logicalCounter: 0, nodeId: 'c'),
-        HybridLogicalClock(wallTime: 1000, logicalCounter: 0, nodeId: 'a'),
-        HybridLogicalClock(wallTime: 2000, logicalCounter: 1, nodeId: 'b'),
-        HybridLogicalClock(wallTime: 2000, logicalCounter: 0, nodeId: 'b'),
-        HybridLogicalClock(wallTime: 1000, logicalCounter: 0, nodeId: 'b'),
+        const HybridLogicalClock(wallTime: 3000, logicalCounter: 0, nodeId: 'c'),
+        const HybridLogicalClock(wallTime: 1000, logicalCounter: 0, nodeId: 'a'),
+        const HybridLogicalClock(wallTime: 2000, logicalCounter: 1, nodeId: 'b'),
+        const HybridLogicalClock(wallTime: 2000, logicalCounter: 0, nodeId: 'b'),
+        const HybridLogicalClock(wallTime: 1000, logicalCounter: 0, nodeId: 'b'),
       ];
 
       clocks.sort();

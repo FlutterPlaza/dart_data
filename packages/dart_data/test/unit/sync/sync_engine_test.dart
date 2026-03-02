@@ -32,6 +32,7 @@ class MockBackendAdapter implements BackendAdapter {
   final List<List<SyncOperation>> pushCalls = [];
 
   /// Tracks pull calls for assertions.
+  // ignore: library_private_types_in_public_api
   final List<_PullCall> pullCalls = [];
 
   @override
@@ -68,12 +69,12 @@ class MockBackendAdapter implements BackendAdapter {
 
   @override
   Future<AuthToken> authenticate(AuthCredentials credentials) async {
-    return AuthToken(accessToken: 'mock-token');
+    return const AuthToken(accessToken: 'mock-token');
   }
 
   @override
   Future<AuthToken> refreshToken(AuthToken token) async {
-    return AuthToken(accessToken: 'mock-refreshed-token');
+    return const AuthToken(accessToken: 'mock-refreshed-token');
   }
 
   @override

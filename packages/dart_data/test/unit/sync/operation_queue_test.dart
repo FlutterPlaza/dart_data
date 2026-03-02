@@ -1,7 +1,7 @@
+import 'package:dart_data/src/backend/sync_protocol.dart';
 import 'package:dart_data/src/sync/clock.dart';
 import 'package:dart_data/src/sync/operation_queue.dart';
 import 'package:dart_data/src/sync/sync_operation.dart';
-import 'package:dart_data/src/backend/sync_protocol.dart';
 import 'package:test/test.dart';
 
 /// Helper to create a [SyncOperation] with sensible defaults.

@@ -9,7 +9,7 @@ void main() {
     late HybridLogicalClock hlc;
 
     setUp(() {
-      hlc = HybridLogicalClock(
+      hlc = const HybridLogicalClock(
         wallTime: 1700000000000,
         logicalCounter: 0,
         nodeId: 'test-node',

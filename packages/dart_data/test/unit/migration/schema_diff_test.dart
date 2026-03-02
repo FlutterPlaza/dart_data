@@ -79,17 +79,17 @@ void main() {
           ],
         );
 
-        final actual = ActualTableSchema(
+        const actual = ActualTableSchema(
           tableName: 'todos',
           columns: [
-            const ActualColumn(
+            ActualColumn(
               cid: 0,
               name: 'id',
               type: 'TEXT',
               notNull: false,
               isPrimaryKey: true,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 1,
               name: 'title',
               type: 'TEXT',
@@ -97,28 +97,28 @@ void main() {
               isPrimaryKey: false,
             ),
             // Metadata columns
-            const ActualColumn(
+            ActualColumn(
               cid: 2,
               name: '_created_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 3,
               name: '_updated_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 4,
               name: '_deleted_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 5,
               name: '_last_synced_at',
               type: 'INTEGER',
@@ -127,7 +127,7 @@ void main() {
             ),
           ],
           indexes: [
-            const ActualIndex(
+            ActualIndex(
               name: 'idx_title',
               unique: false,
               columns: ['title'],
@@ -166,45 +166,45 @@ void main() {
           ],
         );
 
-        final actual = ActualTableSchema(
+        const actual = ActualTableSchema(
           tableName: 'todos',
           columns: [
-            const ActualColumn(
+            ActualColumn(
               cid: 0,
               name: 'id',
               type: 'TEXT',
               notNull: false,
               isPrimaryKey: true,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 1,
               name: 'title',
               type: 'TEXT',
               notNull: true,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 2,
               name: '_created_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 3,
               name: '_updated_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 4,
               name: '_deleted_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 5,
               name: '_last_synced_at',
               type: 'INTEGER',
@@ -236,45 +236,45 @@ void main() {
           ],
         );
 
-        final actual = ActualTableSchema(
+        const actual = ActualTableSchema(
           tableName: 'todos',
           columns: [
-            const ActualColumn(
+            ActualColumn(
               cid: 0,
               name: 'id',
               type: 'TEXT',
               notNull: false,
               isPrimaryKey: true,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 1,
               name: 'old_col',
               type: 'TEXT',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 2,
               name: '_created_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 3,
               name: '_updated_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 4,
               name: '_deleted_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 5,
               name: '_last_synced_at',
               type: 'INTEGER',
@@ -311,45 +311,45 @@ void main() {
           ],
         );
 
-        final actual = ActualTableSchema(
+        const actual = ActualTableSchema(
           tableName: 'todos',
           columns: [
-            const ActualColumn(
+            ActualColumn(
               cid: 0,
               name: 'id',
               type: 'TEXT',
               notNull: false,
               isPrimaryKey: true,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 1,
               name: 'score',
               type: 'INTEGER',
               notNull: true,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 2,
               name: '_created_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 3,
               name: '_updated_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 4,
               name: '_deleted_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 5,
               name: '_last_synced_at',
               type: 'INTEGER',
@@ -389,45 +389,45 @@ void main() {
           ],
         );
 
-        final actual = ActualTableSchema(
+        const actual = ActualTableSchema(
           tableName: 'todos',
           columns: [
-            const ActualColumn(
+            ActualColumn(
               cid: 0,
               name: 'id',
               type: 'TEXT',
               notNull: false,
               isPrimaryKey: true,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 1,
               name: 'title',
               type: 'TEXT',
               notNull: true,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 2,
               name: '_created_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 3,
               name: '_updated_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 4,
               name: '_deleted_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 5,
               name: '_last_synced_at',
               type: 'INTEGER',
@@ -467,17 +467,17 @@ void main() {
           ],
         );
 
-        final actual = ActualTableSchema(
+        const actual = ActualTableSchema(
           tableName: 'todos',
           columns: [
-            const ActualColumn(
+            ActualColumn(
               cid: 0,
               name: 'id',
               type: 'TEXT',
               notNull: false,
               isPrimaryKey: true,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 1,
               name: 'priority',
               type: 'INTEGER',
@@ -485,28 +485,28 @@ void main() {
               isPrimaryKey: false,
               defaultValue: '0',
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 2,
               name: '_created_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 3,
               name: '_updated_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 4,
               name: '_deleted_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 5,
               name: '_last_synced_at',
               type: 'INTEGER',
@@ -539,38 +539,38 @@ void main() {
           ],
         );
 
-        final actual = ActualTableSchema(
+        const actual = ActualTableSchema(
           tableName: 'todos',
           columns: [
-            const ActualColumn(
+            ActualColumn(
               cid: 0,
               name: 'id',
               type: 'TEXT',
               notNull: false,
               isPrimaryKey: true,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 1,
               name: '_created_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 2,
               name: '_updated_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 3,
               name: '_deleted_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 4,
               name: '_last_synced_at',
               type: 'INTEGER',
@@ -600,38 +600,38 @@ void main() {
         );
 
         // In SQLite, PKs have notnull=0 in PRAGMA table_info
-        final actual = ActualTableSchema(
+        const actual = ActualTableSchema(
           tableName: 'todos',
           columns: [
-            const ActualColumn(
+            ActualColumn(
               cid: 0,
               name: 'id',
               type: 'TEXT',
               notNull: false,
               isPrimaryKey: true,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 1,
               name: '_created_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 2,
               name: '_updated_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 3,
               name: '_deleted_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 4,
               name: '_last_synced_at',
               type: 'INTEGER',
@@ -671,52 +671,52 @@ void main() {
           ],
         );
 
-        final actual = ActualTableSchema(
+        const actual = ActualTableSchema(
           tableName: 'todos',
           columns: [
-            const ActualColumn(
+            ActualColumn(
               cid: 0,
               name: 'id',
               type: 'TEXT',
               notNull: false,
               isPrimaryKey: true,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 1,
               name: 'score',
               type: 'INTEGER',
               notNull: true,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 2,
               name: 'old_col',
               type: 'TEXT',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 3,
               name: '_created_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 4,
               name: '_updated_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 5,
               name: '_deleted_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 6,
               name: '_last_synced_at',
               type: 'INTEGER',
@@ -754,38 +754,38 @@ void main() {
           ],
         );
 
-        final actual = ActualTableSchema(
+        const actual = ActualTableSchema(
           tableName: 'todos',
           columns: [
-            const ActualColumn(
+            ActualColumn(
               cid: 0,
               name: 'id',
               type: 'TEXT',
               notNull: false,
               isPrimaryKey: true,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 1,
               name: '_created_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 2,
               name: '_updated_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 3,
               name: '_deleted_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 4,
               name: '_last_synced_at',
               type: 'INTEGER',
@@ -816,38 +816,38 @@ void main() {
           ],
         );
 
-        final actual = ActualTableSchema(
+        const actual = ActualTableSchema(
           tableName: 'todos',
           columns: [
-            const ActualColumn(
+            ActualColumn(
               cid: 0,
               name: 'id',
               type: 'TEXT',
               notNull: false,
               isPrimaryKey: true,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 1,
               name: '_created_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 2,
               name: '_updated_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 3,
               name: '_deleted_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 4,
               name: '_last_synced_at',
               type: 'INTEGER',
@@ -856,7 +856,7 @@ void main() {
             ),
           ],
           indexes: [
-            const ActualIndex(
+            ActualIndex(
               name: 'idx_old',
               unique: false,
               columns: ['old_col'],
@@ -887,38 +887,38 @@ void main() {
           ],
         );
 
-        final actual = ActualTableSchema(
+        const actual = ActualTableSchema(
           tableName: 'todos',
           columns: [
-            const ActualColumn(
+            ActualColumn(
               cid: 0,
               name: 'id',
               type: 'TEXT',
               notNull: false,
               isPrimaryKey: true,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 1,
               name: '_created_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 2,
               name: '_updated_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 3,
               name: '_deleted_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 4,
               name: '_last_synced_at',
               type: 'INTEGER',
@@ -927,7 +927,7 @@ void main() {
             ),
           ],
           indexes: [
-            const ActualIndex(
+            ActualIndex(
               name: 'idx_combo',
               unique: false,
               columns: ['a', 'b'],
@@ -961,38 +961,38 @@ void main() {
           ],
         );
 
-        final actual = ActualTableSchema(
+        const actual = ActualTableSchema(
           tableName: 'todos',
           columns: [
-            const ActualColumn(
+            ActualColumn(
               cid: 0,
               name: 'id',
               type: 'TEXT',
               notNull: false,
               isPrimaryKey: true,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 1,
               name: '_created_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 2,
               name: '_updated_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 3,
               name: '_deleted_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 4,
               name: '_last_synced_at',
               type: 'INTEGER',
@@ -1001,7 +1001,7 @@ void main() {
             ),
           ],
           indexes: [
-            const ActualIndex(
+            ActualIndex(
               name: 'idx_email',
               unique: false,
               columns: ['email'],
@@ -1031,38 +1031,38 @@ void main() {
           ],
         );
 
-        final actual = ActualTableSchema(
+        const actual = ActualTableSchema(
           tableName: 'todos',
           columns: [
-            const ActualColumn(
+            ActualColumn(
               cid: 0,
               name: 'id',
               type: 'TEXT',
               notNull: false,
               isPrimaryKey: true,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 1,
               name: '_created_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 2,
               name: '_updated_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 3,
               name: '_deleted_at',
               type: 'INTEGER',
               notNull: false,
               isPrimaryKey: false,
             ),
-            const ActualColumn(
+            ActualColumn(
               cid: 4,
               name: '_last_synced_at',
               type: 'INTEGER',
@@ -1071,7 +1071,7 @@ void main() {
             ),
           ],
           indexes: [
-            const ActualIndex(
+            ActualIndex(
               name: 'idx_title',
               unique: false,
               columns: ['title'],
@@ -1086,10 +1086,10 @@ void main() {
 
     group('SchemaDiff properties', () {
       test('requiresRebuild is true for removed columns', () {
-        final diff = SchemaDiff(
+        const diff = SchemaDiff(
           tableName: 'test',
           columnDiffs: [
-            const ColumnDiff(type: ColumnDiffType.removed, columnName: 'old'),
+            ColumnDiff(type: ColumnDiffType.removed, columnName: 'old'),
           ],
           indexDiffs: [],
         );
@@ -1097,10 +1097,10 @@ void main() {
       });
 
       test('requiresRebuild is true for type changes', () {
-        final diff = SchemaDiff(
+        const diff = SchemaDiff(
           tableName: 'test',
           columnDiffs: [
-            const ColumnDiff(
+            ColumnDiff(
               type: ColumnDiffType.typeChanged,
               columnName: 'col',
             ),
@@ -1111,10 +1111,10 @@ void main() {
       });
 
       test('requiresRebuild is true for nullability changes', () {
-        final diff = SchemaDiff(
+        const diff = SchemaDiff(
           tableName: 'test',
           columnDiffs: [
-            const ColumnDiff(
+            ColumnDiff(
               type: ColumnDiffType.nullabilityChanged,
               columnName: 'col',
             ),
@@ -1125,10 +1125,10 @@ void main() {
       });
 
       test('requiresRebuild is false for only added columns', () {
-        final diff = SchemaDiff(
+        const diff = SchemaDiff(
           tableName: 'test',
           columnDiffs: [
-            const ColumnDiff(type: ColumnDiffType.added, columnName: 'new'),
+            ColumnDiff(type: ColumnDiffType.added, columnName: 'new'),
           ],
           indexDiffs: [],
         );

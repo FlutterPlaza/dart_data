@@ -32,7 +32,7 @@ void main() {
     test('delegates to callback and returns result', () async {
       final resolver = ManualResolver(
         callback: (ctx) async {
-          return ConflictResult.resolved(
+          return const ConflictResult.resolved(
             data: {'title': 'User chose this'},
             strategy: ConflictStrategy.manual,
             description: 'Manually resolved',
@@ -74,7 +74,7 @@ void main() {
         callback: (ctx) async {
           // Simulate a long-running operation.
           await Future<void>.delayed(const Duration(seconds: 5));
-          return ConflictResult.resolved(
+          return const ConflictResult.resolved(
             data: {'title': 'Too late'},
             strategy: ConflictStrategy.manual,
           );
@@ -223,7 +223,7 @@ void main() {
       final resolver = ManualResolver(
         callback: (ctx) async {
           await Future<void>.delayed(const Duration(milliseconds: 300));
-          return ConflictResult.resolved(
+          return const ConflictResult.resolved(
             data: {'title': 'Eventually resolved'},
             strategy: ConflictStrategy.manual,
           );
@@ -252,7 +252,7 @@ void main() {
       final resolver = ManualResolver(
         callback: (ctx) async {
           await Future<void>.delayed(const Duration(milliseconds: 10));
-          return ConflictResult.resolved(
+          return const ConflictResult.resolved(
             data: {'title': 'Quick resolve'},
             strategy: ConflictStrategy.manual,
           );

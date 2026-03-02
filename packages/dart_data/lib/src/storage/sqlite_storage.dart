@@ -363,6 +363,7 @@ class SqliteStorage implements StorageEngine {
     _ensureInitialized();
 
     late _TableWatcher watcher;
+    // ignore: close_sinks
     final controller = StreamController<Map<String, dynamic>?>(
       onCancel: () {
         _watchers[tableName]?.remove(watcher);
@@ -403,6 +404,7 @@ class SqliteStorage implements StorageEngine {
     _ensureInitialized();
 
     late _TableWatcher watcher;
+    // ignore: close_sinks
     final controller = StreamController<List<Map<String, dynamic>>>(
       onCancel: () {
         _watchers[tableName]?.remove(watcher);

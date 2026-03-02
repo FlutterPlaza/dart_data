@@ -70,7 +70,7 @@ void main() {
       // The clock should have been incremented from the initial value.
       expect(
         op.hlc >
-            HybridLogicalClock(
+            const HybridLogicalClock(
               wallTime: 1000,
               logicalCounter: 0,
               nodeId: 'test-node',
@@ -510,7 +510,7 @@ void main() {
     test('mergeRemoteClock updates local clock', () {
       final initialClock = tracker.clock;
 
-      final remoteClock = HybridLogicalClock(
+      const remoteClock = HybridLogicalClock(
         wallTime: 999999,
         logicalCounter: 50,
         nodeId: 'remote-node',

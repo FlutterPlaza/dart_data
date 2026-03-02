@@ -20,7 +20,7 @@ SyncOperation _makeOp({
     changedFields: changedFields ?? {'title'},
     hlc:
         hlc ??
-        HybridLogicalClock(wallTime: 1000, logicalCounter: 0, nodeId: 'client'),
+        const HybridLogicalClock(wallTime: 1000, logicalCounter: 0, nodeId: 'client'),
   );
 }
 
@@ -44,7 +44,7 @@ void main() {
     });
 
     test('supports optional fields', () {
-      final serverHlc = HybridLogicalClock(
+      const serverHlc = HybridLogicalClock(
         wallTime: 2000,
         logicalCounter: 0,
         nodeId: 'server',
@@ -66,7 +66,7 @@ void main() {
 
   group('ConflictResult', () {
     test('resolved constructor sets correct fields', () {
-      final result = ConflictResult.resolved(
+      const result = ConflictResult.resolved(
         data: {'title': 'Merged'},
         strategy: ConflictStrategy.lastWriteWins,
         description: 'test',
@@ -78,7 +78,7 @@ void main() {
     });
 
     test('unresolved constructor sets correct fields', () {
-      final result = ConflictResult.unresolved(
+      const result = ConflictResult.unresolved(
         strategy: ConflictStrategy.manual,
         description: 'User did not resolve',
       );

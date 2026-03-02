@@ -143,7 +143,7 @@ void main() {
     });
 
     test('server wins on identical HLC (exact equality)', () async {
-      final hlc = const HybridLogicalClock(
+      const hlc = HybridLogicalClock(
         wallTime: 1000,
         logicalCounter: 0,
         nodeId: 'same',

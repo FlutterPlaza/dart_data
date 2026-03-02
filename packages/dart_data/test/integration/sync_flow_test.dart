@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:dart_data/src/backend/backend_adapter.dart';
+import 'package:dart_data/src/backend/sync_protocol.dart';
 import 'package:dart_data/src/connectivity/connectivity_monitor.dart';
 import 'package:dart_data/src/connectivity/sync_scheduler.dart';
 import 'package:dart_data/src/sync/change_tracker.dart';
@@ -9,7 +10,6 @@ import 'package:dart_data/src/sync/operation_queue.dart';
 import 'package:dart_data/src/sync/sync_engine.dart';
 import 'package:dart_data/src/sync/sync_operation.dart';
 import 'package:dart_data/src/sync/sync_status.dart';
-import 'package:dart_data/src/backend/sync_protocol.dart';
 import 'package:test/test.dart';
 
 // ---------------------------------------------------------------------------
@@ -396,7 +396,7 @@ void main() {
     });
 
     test('dead letter operations after max retries', () async {
-      final protocol = const SyncProtocol(maxRetries: 2);
+      const protocol = SyncProtocol(maxRetries: 2);
       final testQueue = OperationQueue(protocol: protocol);
       final testEngine = SyncEngine(
         adapter: adapter,
@@ -424,7 +424,7 @@ void main() {
       // so it won't be dequeued again immediately. Manually reset for test.
       for (final op in testQueue.all) {
         if (op.nextRetryAt != null) {
-          final idx = testQueue.all.indexOf(op);
+          testQueue.all.indexOf(op);
           // We need to wait for the backoff or manipulate. For simplicity,
           // let's fail it directly via the queue API.
           testQueue.fail(op.id, errorMessage: 'retry 2');

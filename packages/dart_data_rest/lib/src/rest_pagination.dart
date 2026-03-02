@@ -25,19 +25,13 @@ class OffsetLimitPagination implements PaginationStrategy {
 class CursorPagination implements PaginationStrategy {
   final String cursorParam;
   final String limitParam;
-  String? _cursor;
+  String? cursor;
 
   CursorPagination({this.cursorParam = 'cursor', this.limitParam = 'limit'});
 
-  /// Set the cursor value for the next request.
-  set cursor(String? value) => _cursor = value;
-
-  /// Get the current cursor value.
-  String? get cursor => _cursor;
-
   @override
   Map<String, String> queryParams(int page, int pageSize) => {
-    if (_cursor != null) cursorParam: _cursor!,
+    if (cursor != null) cursorParam: cursor!,
     limitParam: '$pageSize',
   };
 }

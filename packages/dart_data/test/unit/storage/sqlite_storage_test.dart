@@ -1,8 +1,9 @@
 import 'dart:async';
-import 'package:test/test.dart';
-import 'package:dart_data/src/model/sync_model_base.dart';
+
 import 'package:dart_data/src/model/field_types.dart';
+import 'package:dart_data/src/model/sync_model_base.dart';
 import 'package:dart_data/src/storage/sqlite_storage.dart';
+import 'package:test/test.dart';
 
 // ---------------------------------------------------------------------------
 // Test schema
@@ -17,30 +18,30 @@ class TestSchema extends ModelSchema<Map<String, dynamic>> {
 
   @override
   List<ColumnDefinition> get columns => [
-    ColumnDefinition(
+    const ColumnDefinition(
       name: 'id',
       dartName: 'id',
       sqliteType: SqliteType.text,
       isPrimaryKey: true,
     ),
-    ColumnDefinition(
+    const ColumnDefinition(
       name: 'title',
       dartName: 'title',
       sqliteType: SqliteType.text,
     ),
-    ColumnDefinition(
+    const ColumnDefinition(
       name: 'count',
       dartName: 'count',
       sqliteType: SqliteType.integer,
       nullable: true,
     ),
-    ColumnDefinition(
+    const ColumnDefinition(
       name: 'score',
       dartName: 'score',
       sqliteType: SqliteType.real,
       nullable: true,
     ),
-    ColumnDefinition(
+    const ColumnDefinition(
       name: 'active',
       dartName: 'active',
       sqliteType: SqliteType.integer,
@@ -50,7 +51,7 @@ class TestSchema extends ModelSchema<Map<String, dynamic>> {
 
   @override
   List<IndexDefinition> get indexes => [
-    IndexDefinition(name: 'idx_test_models_title', columns: ['title']),
+    const IndexDefinition(name: 'idx_test_models_title', columns: ['title']),
   ];
 
   @override
@@ -73,13 +74,13 @@ class OtherSchema extends ModelSchema<Map<String, dynamic>> {
 
   @override
   List<ColumnDefinition> get columns => [
-    ColumnDefinition(
+    const ColumnDefinition(
       name: 'id',
       dartName: 'id',
       sqliteType: SqliteType.text,
       isPrimaryKey: true,
     ),
-    ColumnDefinition(
+    const ColumnDefinition(
       name: 'value',
       dartName: 'value',
       sqliteType: SqliteType.text,

@@ -62,12 +62,12 @@ class MockBackendAdapter implements BackendAdapter {
 
   @override
   Future<AuthToken> authenticate(AuthCredentials credentials) async {
-    return AuthToken(accessToken: 'mock');
+    return const AuthToken(accessToken: 'mock');
   }
 
   @override
   Future<AuthToken> refreshToken(AuthToken token) async {
-    return AuthToken(accessToken: 'mock-refreshed');
+    return const AuthToken(accessToken: 'mock-refreshed');
   }
 
   @override
@@ -304,7 +304,7 @@ void main() {
       final manualResolver = ManualResolver(
         callback: (ctx) async {
           // User picks a custom merge.
-          return ConflictResult.resolved(
+          return const ConflictResult.resolved(
             data: {'title': 'Manually merged'},
             strategy: ConflictStrategy.manual,
           );

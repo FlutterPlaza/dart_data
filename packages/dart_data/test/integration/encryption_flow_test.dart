@@ -1,11 +1,11 @@
+import 'package:dart_data/src/dart_data.dart';
+import 'package:dart_data/src/migration/migration.dart';
+import 'package:dart_data/src/migration/migration_engine.dart';
+import 'package:dart_data/src/model/field_types.dart';
+import 'package:dart_data/src/model/sync_model_base.dart';
 import 'package:dart_data/src/storage/encryption_config.dart';
 import 'package:dart_data/src/storage/encryption_pragma.dart';
 import 'package:dart_data/src/storage/sqlite_storage.dart';
-import 'package:dart_data/src/migration/migration.dart';
-import 'package:dart_data/src/migration/migration_engine.dart';
-import 'package:dart_data/src/dart_data.dart';
-import 'package:dart_data/src/model/field_types.dart';
-import 'package:dart_data/src/model/sync_model_base.dart';
 import 'package:test/test.dart';
 
 class _TestSchema extends ModelSchema<Map<String, dynamic>> {

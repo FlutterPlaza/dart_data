@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:test/test.dart';
 import 'package:dart_data/src/model/field_types.dart';
 import 'package:dart_data/src/model/sync_model_base.dart';
-import 'package:dart_data/src/storage/storage_engine.dart';
 import 'package:dart_data/src/repository/repository.dart';
+import 'package:dart_data/src/storage/storage_engine.dart';
+import 'package:test/test.dart';
 
 // ---------------------------------------------------------------------------
 // Test model
@@ -127,6 +127,7 @@ class MockStorageEngine implements StorageEngine {
   final Map<String, List<_WatchAllEntry>> _watchAllControllers = {};
 
   bool _initialized = false;
+  // ignore: unused_field
   bool _inTransaction = false;
 
   @override
@@ -271,6 +272,7 @@ class MockStorageEngine implements StorageEngine {
     _ensureTable(tableName);
     _watchControllers.putIfAbsent(tableName, () => {});
 
+    // ignore: close_sinks
     final controller = StreamController<Map<String, dynamic>?>.broadcast();
     _watchControllers[tableName]![id] = controller;
 
@@ -300,6 +302,7 @@ class MockStorageEngine implements StorageEngine {
     _ensureTable(tableName);
     _watchAllControllers.putIfAbsent(tableName, () => []);
 
+    // ignore: close_sinks
     final controller = StreamController<List<Map<String, dynamic>>>.broadcast();
 
     final entry = _WatchAllEntry(
@@ -360,6 +363,7 @@ class MockStorageEngine implements StorageEngine {
   }
 
   void _notifyWatchers(String tableName, String id) {
+    // ignore: close_sinks
     final controller = _watchControllers[tableName]?[id];
     if (controller != null && !controller.isClosed) {
       final row = _tables[tableName]?[id];
@@ -412,7 +416,7 @@ class MockStorageEngine implements StorageEngine {
   ) {
     // Split on AND (simple implementation for testing)
     final conditions = where.split(' AND ');
-    var argIndex = 0;
+    const argIndex = 0;
 
     return rows.where((row) {
       var localArgIndex = argIndex;

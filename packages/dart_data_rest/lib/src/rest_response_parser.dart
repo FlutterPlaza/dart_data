@@ -62,7 +62,7 @@ class RestResponseParser {
     final String? serverTimestampStr;
 
     if (body is Map<String, dynamic>) {
-      items = (body['data'] ?? body['items'] ?? []) as List<dynamic>;
+      items = (body['data'] ?? body['items'] ?? <dynamic>[]) as List<dynamic>;
       hasMore = (body['has_more'] ?? body['hasMore'] ?? false) as bool;
       serverTimestampStr =
           (body['server_timestamp'] ?? body['serverTimestamp']) as String?;

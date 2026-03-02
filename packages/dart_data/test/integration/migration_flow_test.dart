@@ -86,11 +86,11 @@ void main() {
 
       // Insert data.
       db.execute(
-        "INSERT INTO todos (id, title, completed, _created_at, _updated_at) "
+        'INSERT INTO todos (id, title, completed, _created_at, _updated_at) '
         "VALUES ('1', 'Buy milk', 0, 1000, 1000)",
       );
       db.execute(
-        "INSERT INTO todos (id, title, completed, _created_at, _updated_at) "
+        'INSERT INTO todos (id, title, completed, _created_at, _updated_at) '
         "VALUES ('2', 'Write tests', 1, 2000, 2000)",
       );
 
@@ -209,7 +209,7 @@ void main() {
               up: (db) async {
                 // Custom data migration: translate completed → status.
                 db.execute(
-                  "UPDATE todos SET status = CASE "
+                  'UPDATE todos SET status = CASE '
                   "WHEN completed = 1 THEN 'done' ELSE 'pending' END",
                 );
               },

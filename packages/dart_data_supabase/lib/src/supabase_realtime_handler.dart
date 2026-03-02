@@ -70,7 +70,7 @@ class SupabaseRealtimeHandler {
 
   /// Clean up all channels and controllers.
   Future<void> dispose() async {
-    for (final modelType in List.from(_channels.keys)) {
+    for (final modelType in List<String>.from(_channels.keys)) {
       await _unsubscribe(modelType);
     }
   }
