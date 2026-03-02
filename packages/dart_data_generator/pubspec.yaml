@@ -3,7 +3,7 @@ description: >-
   Code generator for dart_data. Generates ModelSchema implementations,
   serialization, typed repositories, and migration diffs from @SyncModel
   annotations via build_runner.
-version: 0.1.0
+version: 0.1.1
 publish_to: none
 repository: https://github.com/flutterplaza/dart_data
 homepage: https://github.com/flutterplaza/dart_data

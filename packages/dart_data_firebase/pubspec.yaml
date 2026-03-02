@@ -2,7 +2,7 @@ name: dart_data_firebase
 description: >-
   Firebase Firestore backend adapter for dart_data. Syncs your offline-first
   local database with Firestore via the REST API. No Firebase SDK dependency.
-version: 0.1.0
+version: 0.1.1
 publish_to: none
 repository: https://github.com/flutterplaza/dart_data
 homepage: https://github.com/flutterplaza/dart_data
