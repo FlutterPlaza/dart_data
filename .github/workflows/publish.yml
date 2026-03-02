@@ -1,0 +1,164 @@
+name: Publish to pub.dev
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: '3.10.9'
+
+      - name: Install dependencies
+        run: dart pub get
+
+      - name: Extract version from tag
+        id: version
+        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Verify versions match tag
+        run: |
+          TAG_VERSION="${{ steps.version.outputs.version }}"
+          for pkg in dart_data dart_data_generator dart_data_rest dart_data_firebase dart_data_supabase; do
+            PKG_VERSION=$(grep '^version:' "packages/$pkg/pubspec.yaml" | awk '{print $2}')
+            if [ "$PKG_VERSION" != "$TAG_VERSION" ]; then
+              echo "ERROR: packages/$pkg version ($PKG_VERSION) does not match tag ($TAG_VERSION)"
+              exit 1
+            fi
+          done
+          echo "All package versions match tag v$TAG_VERSION"
+
+      - name: Verify CHANGELOGs exist
+        run: |
+          for pkg in dart_data dart_data_generator dart_data_rest dart_data_firebase dart_data_supabase; do
+            if [ ! -s "packages/$pkg/CHANGELOG.md" ]; then
+              echo "ERROR: packages/$pkg/CHANGELOG.md is missing or empty"
+              exit 1
+            fi
+          done
+          echo "All CHANGELOGs present"
+
+      - name: Analyze all packages
+        run: |
+          for pkg in dart_data dart_data_generator dart_data_rest dart_data_firebase dart_data_supabase; do
+            echo "=== Analyzing $pkg ==="
+            cd "packages/$pkg" && dart analyze --fatal-infos && cd ../..
+          done
+
+      - name: Test all packages
+        run: |
+          for pkg in dart_data dart_data_generator dart_data_rest dart_data_firebase dart_data_supabase; do
+            if [ -d "packages/$pkg/test" ]; then
+              echo "=== Testing $pkg ==="
+              cd "packages/$pkg" && dart test && cd ../..
+            fi
+          done
+
+      - name: Dry-run publish check
+        run: |
+          TAG_VERSION="${{ steps.version.outputs.version }}"
+          for pkg in dart_data_generator dart_data_rest dart_data_firebase dart_data_supabase; do
+            PUBSPEC="packages/$pkg/pubspec.yaml"
+            # Swap path deps to hosted
+            sed -i '/^publish_to: none$/d' "$PUBSPEC"
+            sed -i '/^resolution: workspace$/d' "$PUBSPEC"
+            perl -i -0pe "s/  dart_data:\n    path: [^\n]+/  dart_data: ^${TAG_VERSION}/g" "$PUBSPEC"
+            cd "packages/$pkg" && dart pub publish --dry-run && cd ../..
+            git checkout "$PUBSPEC"
+          done
+          # Core package
+          PUBSPEC="packages/dart_data/pubspec.yaml"
+          sed -i '/^publish_to: none$/d' "$PUBSPEC"
+          sed -i '/^resolution: workspace$/d' "$PUBSPEC"
+          cd packages/dart_data && dart pub publish --dry-run && cd ../..
+          git checkout "$PUBSPEC"
+
+  publish:
+    needs: validate
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: '3.10.9'
+
+      - name: Install dependencies
+        run: dart pub get
+
+      - name: Configure pub.dev credentials
+        run: |
+          mkdir -p "$HOME/.config/dart"
+          echo '${{ secrets.PUB_DEV_CREDENTIALS }}' > "$HOME/.config/dart/pub-credentials.json"
+
+      - name: Extract version from tag
+        id: version
+        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Publish dart_data
+        run: |
+          PUBSPEC="packages/dart_data/pubspec.yaml"
+          sed -i '/^publish_to: none$/d' "$PUBSPEC"
+          sed -i '/^resolution: workspace$/d' "$PUBSPEC"
+          cd packages/dart_data && dart pub publish --force && cd ../..
+          git checkout "$PUBSPEC"
+
+      - name: Wait for pub.dev propagation
+        run: sleep 60
+
+      - name: Publish dart_data_generator
+        run: |
+          TAG_VERSION="${{ steps.version.outputs.version }}"
+          PUBSPEC="packages/dart_data_generator/pubspec.yaml"
+          sed -i '/^publish_to: none$/d' "$PUBSPEC"
+          sed -i '/^resolution: workspace$/d' "$PUBSPEC"
+          perl -i -0pe "s/  dart_data:\n    path: [^\n]+/  dart_data: ^${TAG_VERSION}/g" "$PUBSPEC"
+          cd packages/dart_data_generator && dart pub publish --force && cd ../..
+          git checkout "$PUBSPEC"
+
+      - name: Wait for pub.dev propagation
+        run: sleep 60
+
+      - name: Publish dart_data_rest
+        run: |
+          TAG_VERSION="${{ steps.version.outputs.version }}"
+          PUBSPEC="packages/dart_data_rest/pubspec.yaml"
+          sed -i '/^publish_to: none$/d' "$PUBSPEC"
+          sed -i '/^resolution: workspace$/d' "$PUBSPEC"
+          perl -i -0pe "s/  dart_data:\n    path: [^\n]+/  dart_data: ^${TAG_VERSION}/g" "$PUBSPEC"
+          cd packages/dart_data_rest && dart pub publish --force && cd ../..
+          git checkout "$PUBSPEC"
+
+      - name: Wait for pub.dev propagation
+        run: sleep 60
+
+      - name: Publish dart_data_firebase
+        run: |
+          TAG_VERSION="${{ steps.version.outputs.version }}"
+          PUBSPEC="packages/dart_data_firebase/pubspec.yaml"
+          sed -i '/^publish_to: none$/d' "$PUBSPEC"
+          sed -i '/^resolution: workspace$/d' "$PUBSPEC"
+          perl -i -0pe "s/  dart_data:\n    path: [^\n]+/  dart_data: ^${TAG_VERSION}/g" "$PUBSPEC"
+          cd packages/dart_data_firebase && dart pub publish --force && cd ../..
+          git checkout "$PUBSPEC"
+
+      - name: Wait for pub.dev propagation
+        run: sleep 60
+
+      - name: Publish dart_data_supabase
+        run: |
+          TAG_VERSION="${{ steps.version.outputs.version }}"
+          PUBSPEC="packages/dart_data_supabase/pubspec.yaml"
+          sed -i '/^publish_to: none$/d' "$PUBSPEC"
+          sed -i '/^resolution: workspace$/d' "$PUBSPEC"
+          perl -i -0pe "s/  dart_data:\n    path: [^\n]+/  dart_data: ^${TAG_VERSION}/g" "$PUBSPEC"
+          cd packages/dart_data_supabase && dart pub publish --force && cd ../..
+          git checkout "$PUBSPEC"

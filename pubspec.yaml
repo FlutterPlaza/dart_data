@@ -1,0 +1,12 @@
+name: dart_data_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.10.9
+
+workspace:
+  - packages/dart_data
+  - packages/dart_data_generator
+  - packages/dart_data_rest
+  - packages/dart_data_supabase
+  - packages/dart_data_firebase

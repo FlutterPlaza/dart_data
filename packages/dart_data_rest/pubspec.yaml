@@ -1,0 +1,29 @@
+name: dart_data_rest
+description: >-
+  REST backend adapter for dart_data. Connects your offline-first local
+  database to any REST API with push, pull, pagination, and authentication.
+version: 0.1.0
+publish_to: none
+repository: https://github.com/flutterplaza/dart_data
+homepage: https://github.com/flutterplaza/dart_data
+issue_tracker: https://github.com/flutterplaza/dart_data/issues
+topics:
+  - rest
+  - sync
+  - offline-first
+  - http
+  - database
+
+environment:
+  sdk: ^3.10.9
+
+resolution: workspace
+
+dependencies:
+  http: ^1.2.0
+  dart_data:
+    path: ../dart_data
+
+dev_dependencies:
+  lints: ^3.0.0
+  test: ^1.24.0

@@ -1,0 +1,44 @@
+name: dart_data
+description: >-
+  The SwiftData for Flutter. Zero-boilerplate, offline-first data persistence
+  and sync framework with SQLite storage, reactive streams, 6 conflict
+  resolution strategies, encryption, and pluggable backend adapters.
+version: 0.1.0
+publish_to: none
+repository: https://github.com/flutterplaza/dart_data
+homepage: https://github.com/flutterplaza/dart_data
+issue_tracker: https://github.com/flutterplaza/dart_data/issues
+topics:
+  - database
+  - sqlite
+  - offline-first
+  - sync
+  - persistence
+
+environment:
+  sdk: ^3.10.9
+
+resolution: workspace
+
+dependencies:
+  meta: ^1.9.0
+  uuid: ^4.0.0
+  drift: ^2.14.0
+  sqlite3: ^2.1.0
+
+dev_dependencies:
+  lints: ^3.0.0
+  test: ^1.24.0
+  mockito: ^5.4.0
+  build_runner: ^2.4.0
+  drift_dev: ^2.14.0
+  http: ^1.2.0
+  supabase: ^2.4.0
+  dart_data_generator:
+    path: ../dart_data_generator
+  dart_data_rest:
+    path: ../dart_data_rest
+  dart_data_firebase:
+    path: ../dart_data_firebase
+  dart_data_supabase:
+    path: ../dart_data_supabase

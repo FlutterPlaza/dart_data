@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  analyze-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: '3.10.9'
+
+      - name: Install dependencies
+        run: dart pub get
+
+      - name: Analyze dart_data
+        run: cd packages/dart_data && dart analyze --fatal-infos
+
+      - name: Analyze dart_data_generator
+        run: cd packages/dart_data_generator && dart analyze --fatal-infos
+
+      - name: Analyze dart_data_rest
+        run: cd packages/dart_data_rest && dart analyze --fatal-infos
+
+      - name: Analyze dart_data_firebase
+        run: cd packages/dart_data_firebase && dart analyze --fatal-infos
+
+      - name: Analyze dart_data_supabase
+        run: cd packages/dart_data_supabase && dart analyze --fatal-infos
+
+      - name: Test dart_data
+        run: cd packages/dart_data && dart test
+
+      - name: Test dart_data_generator
+        run: cd packages/dart_data_generator && dart test
+
+      - name: Test dart_data_rest
+        run: cd packages/dart_data_rest && dart test
+
+      - name: Test dart_data_firebase
+        run: cd packages/dart_data_firebase && dart test
+
+      - name: Test dart_data_supabase
+        run: cd packages/dart_data_supabase && dart test
